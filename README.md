@@ -2,6 +2,8 @@
 
 Free Open Source undetectable tools for getting real-time AI guidance during live coding interviews. Works for both System Design and Coding (DSA). Cursor required.
 
+[![Buy Me A Coffee](https://img.shields.io/badge/Buy%20Me%20A%20Coffee-support-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/5wdprnd4v8)
+
 ## Chrome Extension
 
 The [`chrome-extension/`](chrome-extension/) folder contains a Chrome extension that watches **any coding interview page** — LeetCode, HackerRank, CoderPad, CodeSignal, Replit, shared Google Docs, and similar platforms. When you activate it on a tab, it:
@@ -27,3 +29,9 @@ See [desktop-app/README.md](desktop-app/README.md) or [macos-app/README.md](maco
 - Node.js 22.13+ (the extension bridge runs from `chrome-extension/server/`; the desktop app bundles its own bridge)
 
 Page content or monitor screenshots are sent to Cursor for analysis when the tool is active. See [chrome-extension/README.md](chrome-extension/README.md) for extension installation and usage.
+
+## Support
+
+CueStack is free and open source. If it helped you land the offer, consider supporting development:
+
+<a href="https://buymeacoffee.com/5wdprnd4v8"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" height="50" width="210"></a>
