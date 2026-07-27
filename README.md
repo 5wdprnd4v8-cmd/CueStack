@@ -4,6 +4,12 @@ Free Open Source undetectable tools for getting real-time AI guidance during liv
 
 [![Buy Me A Coffee](https://img.shields.io/badge/Buy%20Me%20A%20Coffee-support-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/5wdprnd4v8)
 
+## Which one should I use?
+
+**Use the [macOS app](macos-app/) if you can — it's invisible to screen sharing** (Zoom, Google Meet, Teams, and screen recordings can't see it). It's the safest choice for live interviews, but macOS only.
+
+The **Chrome extension** and **Electron desktop app** work on **Windows, Linux, and macOS**, but they are **not** invisible to screen sharing — anything on your screen will be visible to viewers and recordings. Use these only when you aren't sharing your screen.
+
 ## Chrome Extension
 
 The [`chrome-extension/`](chrome-extension/) folder contains a Chrome extension that watches **any coding interview page** — LeetCode, HackerRank, CoderPad, CodeSignal, Replit, shared Google Docs, and similar platforms. When you activate it on a tab, it:
@@ -17,6 +23,8 @@ The [`chrome-extension/`](chrome-extension/) folder contains a Chrome extension 
 The [`desktop-app/`](desktop-app/) folder contains a standalone Electron overlay that captures **screenshots from a chosen monitor** and sends them to Cursor — no browser required. It uses the same settings panel, interview modes, and Cursor SDK bridge as the extension.
 
 The [`macos-app/`](macos-app/) folder is a **native Swift/AppKit** build with the same features plus Cluely-style screen-share invisibility (`NSWindow.sharingType = .none`). No Electron, no Dock icon — menu bar only.
+
+> **Try it yourself:** Screen-share the macOS app on Zoom, Google Meet, Microsoft Teams, or any other conferencing tool. The overlay stays completely invisible to viewers and recordings — it's undetectable. Start a call, share your screen, and confirm it doesn't show up before you rely on it.
 
 See [desktop-app/README.md](desktop-app/README.md) or [macos-app/README.md](macos-app/README.md) for install and usage.
 
