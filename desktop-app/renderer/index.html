@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Page Notes</title>
+  <script src="panel-bootstrap.js"></script>
+  <link rel="stylesheet" href="panel.css" />
+</head>
+<body>
+  <header class="panel-header">
+    <div class="drag-handle" title="Drag to move">⋯⋯</div>
+    <div class="header-top">
+      <div class="brand">
+        <span class="brand-icon">S</span>
+        <div class="brand-text">
+          <h1>Page Notes</h1>
+          <p id="source-tab-title" class="source-tab-title" title="">Monitor capture</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="btn-settings" class="btn btn-ghost" title="Cursor token and settings">⚙</button>
+        <button id="btn-popout" class="btn btn-ghost embedded-only" type="button" title="Open in a separate window">⧉</button>
+        <button id="btn-dock" class="btn btn-ghost hidden" type="button" title="Dock back into the overlay">⊟</button>
+        <button id="btn-passthrough" class="btn btn-ghost embedded-only" type="button" title="Click-through — interact with windows underneath" aria-pressed="false">⌨</button>
+        <button id="btn-search" class="btn btn-ghost" type="button" title="Search all tabs (⌘F)">⌕</button>
+        <button id="btn-refresh" class="btn btn-ghost" title="Refresh now (bypass debounce)">↻</button>
+        <button id="btn-pause" class="btn btn-pause" title="Pause / resume sync">⏸ Pause</button>
+      </div>
+    </div>
+    <div class="status-row">
+      <span id="status-dot" class="status-dot"></span>
+      <span id="status-text">Initializing…</span>
+      <span id="pass-through-badge" class="pass-through-badge embedded-only hidden" title="Overlay visible but not interactive — use your passthrough hotkey to click the panel again">Click-through</span>
+      <span id="char-count" class="char-count"></span>
+    </div>
+  </header>
+
+  <section id="settings-panel" class="settings-panel hidden" aria-label="Settings">
+    <label class="settings-label" for="api-key-input">Cursor API key</label>
+    <div class="settings-row">
+      <input
+        id="api-key-input"
+        class="settings-input"
+        type="password"
+        autocomplete="off"
+        spellcheck="false"
+        placeholder="CURSOR_API_KEY from dashboard"
+      />
+      <button id="btn-toggle-key" class="btn btn-ghost" type="button" title="Show or hide API key">👁</button>
+    </div>
+
+    <label class="settings-label settings-label-spaced" for="model-select">Model</label>
+    <select id="model-select" class="settings-input" aria-label="Cursor model"></select>
+    <p id="model-hint" class="settings-hint settings-hint-tight"></p>
+
+    <label class="settings-label settings-label-spaced" for="bridge-url-input">
+      Local bridge URL
+    </label>
+    <input
+      id="bridge-url-input"
+      class="settings-input"
+      type="text"
+      autocomplete="off"
+      spellcheck="false"
+      value="http://127.0.0.1:3847"
+    />
+    <p class="settings-hint settings-hint-tight">
+      The desktop app starts the SDK bridge automatically at
+      <code>http://127.0.0.1:3847</code>. Change this only if you run a separate bridge.
+    </p>
+
+    <p class="settings-hint settings-hint-tight">
+      <strong>Screenshot</strong> sends monitor images from the chosen display.
+    </p>
+
+    <label class="settings-label settings-label-spaced" for="display-select">Capture monitor</label>
+    <select id="display-select" class="settings-input" aria-label="Monitor to capture"></select>
+    <p class="settings-hint settings-hint-tight">
+      Screenshots are taken from this display. The overlay is hidden briefly during each capture so it does not appear in the image.
+    </p>
+
+    <p class="settings-label settings-label-spaced">Interview mode</p>
+    <div class="settings-mode-toggle" role="radiogroup" aria-label="Interview mode">
+      <label class="settings-mode-option">
+        <input type="radio" name="interview-mode" id="mode-coding" value="coding" checked />
+        <span>Coding interview</span>
+      </label>
+      <label class="settings-mode-option">
+        <input type="radio" name="interview-mode" id="mode-system-design" value="system_design" />
+        <span>System design</span>
+      </label>
+    </div>
+    <p class="settings-hint settings-hint-tight">
+      <strong>Coding</strong> creates analysis tabs from monitor screenshots.
+      <strong>System design</strong> captures a screenshot and fills
+      Requirements, Core Entities, Estimations, APIs, Data Flow, Architecture, Modeling, Deep Dive, and If More Time tabs with diagrams and prose — no code snippets.
+    </p>
+
+    <label class="settings-label settings-label-spaced coding-mode-only" for="coding-language-select">Programming language</label>
+    <select id="coding-language-select" class="settings-input coding-mode-only" aria-label="Preferred programming language">
+      <option value="auto" selected>Auto (detect from screen)</option>
+      <option value="python">Python</option>
+      <option value="javascript">JavaScript</option>
+      <option value="typescript">TypeScript</option>
+      <option value="java">Java</option>
+      <option value="kotlin">Kotlin</option>
+      <option value="cpp">C++</option>
+      <option value="c">C</option>
+      <option value="csharp">C#</option>
+      <option value="go">Go</option>
+      <option value="rust">Rust</option>
+      <option value="ruby">Ruby</option>
+      <option value="swift">Swift</option>
+    </select>
+    <p class="settings-hint settings-hint-tight coding-mode-only">
+      When the language is ambiguous, Solution and Tests tabs prefer this language instead of guessing.
+    </p>
+
+    <label class="settings-label settings-label-spaced" for="debounce-slider">
+      Auto-sync delay
+      <span id="debounce-value" class="settings-inline-value">10s</span>
+    </label>
+    <input
+      id="debounce-slider"
+      class="settings-slider"
+      type="range"
+      min="3"
+      max="120"
+      step="1"
+      value="10"
+    />
+    <p class="settings-hint settings-hint-tight">
+      Seconds to wait after the screen changes before syncing. No countdown until a change is detected.
+    </p>
+
+    <div class="embedded-only">
+    <label class="settings-label settings-label-spaced" for="bg-opacity-slider">
+      Overlay opacity
+      <span id="bg-opacity-value" class="settings-inline-value">55%</span>
+    </label>
+    <input
+      id="bg-opacity-slider"
+      class="settings-slider"
+      type="range"
+      min="5"
+      max="100"
+      step="1"
+      value="55"
+    />
+    <p class="settings-hint settings-hint-tight">
+      Lower = more see-through to the desktop behind the overlay. 100% = solid panel.
+    </p>
+
+    <label class="settings-label settings-label-spaced settings-check" for="hide-from-share">
+      <input id="hide-from-share" type="checkbox" checked />
+      <span>Hide from screen sharing</span>
+    </label>
+    <p class="settings-hint settings-hint-tight">
+      Uses macOS content protection so the overlay may be invisible in Google Meet (browser), Teams, and some Zoom setups. Not reliable for Zoom desktop full-screen share on macOS 15+ — use ⌘\\ to hide the overlay when needed.
+    </p>
+    </div>
+
+    <p class="settings-label settings-label-spaced">Keyboard shortcuts</p>
+    <p class="settings-hint settings-hint-tight">
+      Customizable shortcuts: click a field, press your combo, or Backspace to clear (Escape cancels).
+    </p>
+
+    <p class="settings-sublabel">General</p>
+    <label class="settings-label" for="hotkey-toggle">Toggle overlay</label>
+    <input id="hotkey-toggle" class="settings-input hotkey-input" type="text" readonly value="Meta+Backslash" />
+    <p class="settings-hint settings-hint-tight">Show or hide the overlay panel. Works globally.</p>
+    <label class="settings-label settings-label-spaced" for="hotkey-pause">Pause / resume sync</label>
+    <input id="hotkey-pause" class="settings-input hotkey-input" type="text" readonly value="Meta+Shift+P" />
+    <p class="settings-hint settings-hint-tight">Pause or resume automatic screen watching. Works globally.</p>
+    <label class="settings-label settings-label-spaced" for="hotkey-refresh">Manual refresh</label>
+    <input id="hotkey-refresh" class="settings-input hotkey-input" type="text" readonly value="Meta+Shift+O" />
+    <p class="settings-hint settings-hint-tight">Capture the screen and run analysis immediately. Works globally.</p>
+    <label class="settings-label settings-label-spaced embedded-only" for="hotkey-passthrough">Click-through</label>
+    <input id="hotkey-passthrough" class="settings-input hotkey-input embedded-only" type="text" readonly value="Meta+Shift+Backslash" />
+    <p class="settings-hint settings-hint-tight embedded-only">
+      Let mouse clicks pass through to the desktop behind the overlay. Toggle again to interact with the panel.
+    </p>
+
+    <p class="settings-sublabel settings-label-spaced embedded-only">Navigation &amp; layout</p>
+    <p class="settings-hint settings-hint-tight embedded-only">
+      Fixed shortcuts — not customizable here. Work globally, even when the overlay is not focused.
+    </p>
+    <div id="hotkey-reference-list" class="hotkey-reference embedded-only" aria-label="Fixed keyboard shortcuts"></div>
+
+    <div class="settings-actions">
+      <button id="btn-save-key" class="btn btn-secondary" type="button">Save settings</button>
+      <button id="btn-test-bridge" class="btn btn-ghost" type="button">Test bridge</button>
+      <button id="btn-clear-key" class="btn btn-ghost" type="button">Clear</button>
+      <span id="api-key-status" class="api-key-status"></span>
+    </div>
+    <p class="settings-hint">
+      <strong>1.</strong> Create an API key at
+      <a href="https://cursor.com/dashboard/api" target="_blank" rel="noopener noreferrer">cursor.com/dashboard → API Keys</a>.<br />
+      <strong>2.</strong> Grant <strong>Screen Recording</strong> in System Settings when prompted.<br />
+      <strong>3.</strong> Paste your API key here and click <strong>Save settings</strong>.
+    </p>
+  </section>
+
+  <nav id="iteration-tabs" class="iteration-tabs" aria-label="Response iterations"></nav>
+
+  <div id="search-bar" class="search-bar hidden" role="search" aria-label="Search all tabs">
+    <input
+      id="search-input"
+      class="search-input"
+      type="search"
+      placeholder="Search all tabs…"
+      autocomplete="off"
+      spellcheck="false"
+      aria-label="Fuzzy search across tabs"
+    />
+    <span id="search-count" class="search-count" aria-live="polite"></span>
+    <button id="btn-search-prev" class="btn btn-ghost search-nav-btn" type="button" title="Previous match (Shift+Enter)">↑</button>
+    <button id="btn-search-next" class="btn btn-ghost search-nav-btn" type="button" title="Next match (Enter)">↓</button>
+    <button id="btn-search-close" class="btn btn-ghost search-nav-btn" type="button" title="Close (Esc)">×</button>
+  </div>
+
+  <main id="content-area" class="content-area">
+    <div id="welcome" class="welcome">
+      <h2>Ready</h2>
+      <p>A transparent overlay watches your chosen monitor and sends screenshots to Cursor.</p>
+      <ul>
+        <li>Captures the full display — coding problems, whiteboards, diagrams, and notes</li>
+        <li class="welcome-coding">Each refresh creates <strong>Clarifying Questions</strong>, <strong>Solution</strong>, and <strong>Tests</strong> tabs</li>
+        <li class="welcome-system-design hidden">Each refresh creates <strong>Requirements</strong>, <strong>Core Entities</strong>, <strong>Estimations</strong>, <strong>APIs</strong>, <strong>Data Flow</strong>, <strong>Architecture</strong>, <strong>Modeling</strong>, <strong>Deep Dive</strong>, and <strong>If More Time</strong> tabs from a screenshot</li>
+        <li>Past responses stay available — click tabs to review history</li>
+        <li>Use <strong>⧉</strong> to open a separate pop-up window (solid panel, no transparency)</li>
+        <li class="embedded-only">Drag the <strong>top bar</strong> to move the overlay; drag edges to resize</li>
+        <li>Adjust <strong>opacity</strong> and <strong>hotkeys</strong> in ⚙ settings</li>
+        <li>Use <strong>Pause</strong> to stop auto-syncing</li>
+        <li class="embedded-only">Press <strong>⌘⇧\\</strong> (click-through) to keep the overlay visible but use apps underneath</li>
+        <li>Press <strong>↻</strong> for an immediate refresh</li>
+        <li>Type a <strong>follow-up</strong> below to ask a question about the screen</li>
+        <li>Add your <strong>Cursor API key</strong> via <strong>⚙ settings</strong></li>
+      </ul>
+    </div>
+    <div id="error-box" class="error-box hidden"></div>
+    <article id="response" class="response hidden"></article>
+  </main>
+
+  <div class="followup-compose">
+    <textarea
+      id="followup-input"
+      class="followup-input"
+      rows="2"
+      placeholder="Ask a follow-up… e.g. summarize the key points, show an alternate approach"
+    ></textarea>
+    <div class="followup-code-nav coding-mode-only" title="Jump between code blocks in the response">
+      <button
+        id="btn-prev-code"
+        class="btn btn-secondary btn-code-nav"
+        type="button"
+        disabled
+        title="Previous code block (⌘⌥←)"
+        aria-label="Previous code block"
+      >
+        ◀
+      </button>
+      <span id="code-nav-label" class="code-nav-label" aria-live="polite"></span>
+      <button
+        id="btn-next-code"
+        class="btn btn-secondary btn-code-nav"
+        type="button"
+        disabled
+        title="Next code block (⌘⌥→)"
+        aria-label="Next code block"
+      >
+        ▶
+      </button>
+    </div>
+    <button id="btn-followup" class="btn btn-send" type="button" title="Send follow-up (Enter · Shift+Enter for new line)">↑</button>
+  </div>
+
+  <footer class="panel-footer">
+    <button id="btn-copy" class="btn btn-secondary" disabled>Copy response</button>
+    <button id="btn-export" class="btn btn-secondary" disabled>Export MD</button>
+    <button id="btn-clear" class="btn btn-danger">Clear all</button>
+  </footer>
+
+  <script src="lib/mermaid.min.js"></script>
+  <script src="lib/mermaid-render.js"></script>
+  <script src="lib/fuzzy-search.js"></script>
+  <script src="lib/code-sanitize.js"></script>
+  <script src="lib/markdown.js"></script>
+  <script src="lib/system-design.js"></script>
+  <script src="lib/system-design-markdown.js"></script>
+  <script src="../config.js"></script>
+  <script src="lib/hotkeys.js"></script>
+  <script src="lib/model-picker.js"></script>
+  <script src="panel.js"></script>
+</body>
+</html>

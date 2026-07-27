@@ -1,0 +1,113 @@
+.shell {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: transparent;
+  pointer-events: none;
+  box-sizing: border-box;
+  border-radius: 12px;
+  overflow: visible;
+  display: flex;
+  flex-direction: column;
+}
+
+.overlay-drag-bar {
+  flex: 0 0 12px;
+  pointer-events: auto;
+  cursor: grab;
+  background: linear-gradient(
+    180deg,
+    rgba(99, 102, 241, 0.45) 0%,
+    rgba(99, 102, 241, 0.12) 100%
+  );
+  border-radius: 12px 12px 0 0;
+  touch-action: none;
+  z-index: 2;
+}
+
+.overlay-drag-bar:active {
+  cursor: grabbing;
+}
+
+.frame {
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 0;
+  border: none;
+  display: block;
+  background: transparent !important;
+  box-sizing: border-box;
+  pointer-events: auto;
+  color-scheme: normal;
+  border-radius: 0 0 12px 12px;
+  overflow: hidden;
+}
+
+.frame.pass-through {
+  pointer-events: none;
+}
+
+.resize-handle {
+  position: absolute;
+  pointer-events: auto;
+  z-index: 4;
+  touch-action: none;
+  background: transparent;
+}
+
+.resize-s {
+  bottom: 0;
+  left: 20px;
+  right: 20px;
+  height: 10px;
+  cursor: ns-resize;
+}
+
+.resize-e {
+  right: 0;
+  top: 20px;
+  bottom: 20px;
+  width: 10px;
+  cursor: ew-resize;
+}
+
+.resize-w {
+  left: 0;
+  top: 20px;
+  bottom: 20px;
+  width: 10px;
+  cursor: ew-resize;
+}
+
+.resize-ne,
+.resize-nw,
+.resize-se,
+.resize-sw {
+  width: 16px;
+  height: 16px;
+}
+
+.resize-ne {
+  top: 0;
+  right: 0;
+  cursor: nesw-resize;
+}
+
+.resize-nw {
+  top: 0;
+  left: 0;
+  cursor: nwse-resize;
+}
+
+.resize-se {
+  bottom: 0;
+  right: 0;
+  cursor: nwse-resize;
+}
+
+.resize-sw {
+  bottom: 0;
+  left: 0;
+  cursor: nesw-resize;
+}

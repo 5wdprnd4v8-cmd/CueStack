@@ -1,0 +1,6 @@
+node_modules/
+main/ax-dump
+dist/
+out/
+*.log
+.DS_Store

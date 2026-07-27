@@ -1,0 +1,114 @@
+{
+  "manifest_version": 3,
+  "name": "Page Notes",
+  "version": "3.0.0",
+  "description": "Transparent overlay or pop-up window notes with AI sync for any webpage.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": ["storage", "activeTab", "tabs", "tabCapture"],
+  "host_permissions": [
+    "<all_urls>",
+    "http://127.0.0.1/*",
+    "http://localhost/*"
+  ],
+  "background": {
+    "service_worker": "background/service-worker.js"
+  },
+  "commands": {
+    "toggle": {
+      "suggested_key": { "default": "Ctrl+Backslash", "mac": "Command+Backslash" },
+      "description": "Toggle overlay"
+    },
+    "pause": {
+      "suggested_key": { "default": "Ctrl+Shift+P", "mac": "Command+Shift+P" },
+      "description": "Pause or resume sync"
+    },
+    "refresh": {
+      "suggested_key": { "default": "Ctrl+Shift+O", "mac": "Command+Shift+O" },
+      "description": "Run analysis"
+    },
+    "passthrough": {
+      "suggested_key": { "default": "Ctrl+Shift+Backslash", "mac": "Command+Shift+Backslash" },
+      "description": "Toggle click-through"
+    },
+    "move-left": {
+      "suggested_key": { "default": "Ctrl+Shift+A", "mac": "Command+Shift+A" },
+      "description": "Move overlay left"
+    },
+    "move-right": {
+      "suggested_key": { "default": "Ctrl+Shift+D", "mac": "Command+Shift+D" },
+      "description": "Move overlay right"
+    },
+    "move-up": {
+      "suggested_key": { "default": "Ctrl+Shift+W", "mac": "Command+Shift+W" },
+      "description": "Move overlay up"
+    },
+    "move-down": {
+      "suggested_key": { "default": "Ctrl+Shift+S", "mac": "Command+Shift+S" },
+      "description": "Move overlay down"
+    },
+    "shrink-width": {
+      "suggested_key": { "default": "Ctrl+Left", "mac": "Command+Left" },
+      "description": "Shrink overlay width"
+    },
+    "grow-width": {
+      "suggested_key": { "default": "Ctrl+Right", "mac": "Command+Right" },
+      "description": "Grow overlay width"
+    },
+    "shrink-height": {
+      "suggested_key": { "default": "Ctrl+Up", "mac": "Command+Up" },
+      "description": "Shrink overlay height"
+    },
+    "grow-height": {
+      "suggested_key": { "default": "Ctrl+Down", "mac": "Command+Down" },
+      "description": "Grow overlay height"
+    },
+    "tab-prev": {
+      "suggested_key": { "default": "Ctrl+Shift+Comma", "mac": "Command+Shift+Comma" },
+      "description": "Previous tab"
+    },
+    "tab-next": {
+      "suggested_key": { "default": "Ctrl+Shift+Period", "mac": "Command+Shift+Period" },
+      "description": "Next tab"
+    },
+    "code-prev": {
+      "suggested_key": { "default": "Ctrl+Alt+Left", "mac": "Command+Alt+Left" },
+      "description": "Previous code block"
+    },
+    "code-next": {
+      "suggested_key": { "default": "Ctrl+Alt+Right", "mac": "Command+Alt+Right" },
+      "description": "Next code block"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "exclude_matches": ["*://chrome.google.com/webstore/*"],
+      "js": ["config.js", "lib/hotkeys.js", "content/content-script.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "panel/panel.html",
+        "panel/panel-bootstrap.js",
+        "panel/panel.js",
+        "panel/panel.css",
+        "lib/*.js",
+        "content/content-styles.css"
+      ],
+      "matches": ["<all_urls>"]
+    }
+  ],
+  "action": {
+    "default_title": "Page Notes — toggle overlay on this tab",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png"
+    }
+  }
+}

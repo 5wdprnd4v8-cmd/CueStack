@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Page Notes companion — settings</title>
+    <style>
+      body {
+        font: 14px/1.5 system-ui, sans-serif;
+        margin: 16px;
+        max-width: 420px;
+        color: #0f172a;
+      }
+      h1 {
+        font-size: 16px;
+        margin: 0 0 8px;
+      }
+      p {
+        margin: 0 0 16px;
+        color: #475569;
+      }
+      label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 6px;
+      }
+      input {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 8px 10px;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        font: inherit;
+        background: #f8fafc;
+        cursor: pointer;
+      }
+      input.recording {
+        border-color: #2563eb;
+        box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
+      }
+      .hint {
+        margin-top: 8px;
+        font-size: 12px;
+        color: #64748b;
+      }
+      .status {
+        margin-top: 12px;
+        font-size: 12px;
+        color: #16a34a;
+        min-height: 18px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Page Notes companion</h1>
+    <p>
+      Press the hotkey while a page tab is focused to send HTML to the macOS app and start analysis.
+      When the app is running, the <strong>Run analysis</strong> hotkey from Page Notes settings overrides this.
+    </p>
+    <label for="hotkey-send-page">Send page hotkey</label>
+    <input id="hotkey-send-page" type="text" readonly placeholder="Click and press a key combo" />
+    <div class="hint">Click the field, press a combo (e.g. ⌘⇧O), or Backspace to clear. Escape cancels.</div>
+    <div id="status" class="status"></div>
+    <script src="config.js"></script>
+    <script src="lib/hotkeys.js"></script>
+    <script src="options.js"></script>
+  </body>
+</html>

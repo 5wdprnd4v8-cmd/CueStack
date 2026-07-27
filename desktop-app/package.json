@@ -1,0 +1,24 @@
+{
+  "name": "interview-copilot-desktop",
+  "version": "1.0.0",
+  "description": "Transparent overlay that captures monitor screenshots and sends them to Cursor",
+  "main": "main/main.mjs",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "start": "electron .",
+    "build:ax": "swiftc -O -o main/ax-dump main/ax-dump.swift",
+    "postinstall": "npm run build:ax 2>/dev/null || true"
+  },
+  "dependencies": {
+    "@cursor/sdk": "^1.0.22",
+    "electron-store": "^10.0.1",
+    "screenshot-desktop": "^1.15.4"
+  },
+  "devDependencies": {
+    "electron": "^35.7.5"
+  }
+}

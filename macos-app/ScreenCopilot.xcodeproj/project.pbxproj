@@ -1,0 +1,424 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		06B0D1087F5CB07D269D2D87 /* AppController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F916AD06B307A2AE5A826F2 /* AppController.swift */; };
+		091E47F225A253A8F7E0AF7A /* FocusableWebView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5BCE6B8686213A1A9B5E410A /* FocusableWebView.swift */; };
+		367759EF77173EC0B93AA3EB /* OverlayContainerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3DA7F6B55768E5D66189D41B /* OverlayContainerView.swift */; };
+		4470C2D419932CB03C8CA3EC /* ScreenCopilotApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 49385E0BF8DEB55E273AC579 /* ScreenCopilotApp.swift */; };
+		4E067C16CF1685B09225B154 /* WindowServerPrivacy.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7AEDFFA550A23C98CFD7A480 /* WindowServerPrivacy.swift */; };
+		588E3CB1EB45CD59227401BF /* RuntimeClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF4864380F3EA589EBDF2B97 /* RuntimeClient.swift */; };
+		5F0878B71FE1500D5B287F03 /* CaptureService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2CFF2B27D6B0EAD73E7C1D40 /* CaptureService.swift */; };
+		668028897DF83428D05A8FAD /* AppPermissions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4491C92AE437B7D6F6DA4C57 /* AppPermissions.swift */; };
+		6AF5E15FEE0F99667CA15CBF /* RuntimeProcess.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5B14C80B4CBC904902EE0AC /* RuntimeProcess.swift */; };
+		709DB179909BCD91B9D20CA3 /* AppConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 071B5DD297111A446E57A52A /* AppConfig.swift */; };
+		7330AB1B32DA45670A01CDE0 /* WatcherCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA84EFED830A6013073EE16A /* WatcherCoordinator.swift */; };
+		9DF09A0F0ADC866558C24D9E /* OverlayController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 13F6EC08EDEF85FA33FBD426 /* OverlayController.swift */; };
+		A872974A286F796863511F76 /* HotkeyService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2790A6E15675AB56D1034B2 /* HotkeyService.swift */; };
+		C51EC198892EB54FC313E816 /* AppServices.swift in Sources */ = {isa = PBXBuildFile; fileRef = 399D610F1630C7F1CDBD140F /* AppServices.swift */; };
+		D61B1EB2C4A9B1D3054EFE9C /* CaptureProtectedPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0AD099CB093C43DB9A27756 /* CaptureProtectedPanel.swift */; };
+		F0DF5951BAA1136E0BCC7978 /* WebPanelController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 38CDC1708F71050E0266DD92 /* WebPanelController.swift */; };
+		F478EC2A7DBC93609D2C6062 /* ScreenshotCapture.swift in Sources */ = {isa = PBXBuildFile; fileRef = 40FEC3951BEEE304498C03A2 /* ScreenshotCapture.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		071B5DD297111A446E57A52A /* AppConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppConfig.swift; sourceTree = "<group>"; };
+		0F916AD06B307A2AE5A826F2 /* AppController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppController.swift; sourceTree = "<group>"; };
+		13F6EC08EDEF85FA33FBD426 /* OverlayController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverlayController.swift; sourceTree = "<group>"; };
+		2CFF2B27D6B0EAD73E7C1D40 /* CaptureService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureService.swift; sourceTree = "<group>"; };
+		38CDC1708F71050E0266DD92 /* WebPanelController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebPanelController.swift; sourceTree = "<group>"; };
+		399D610F1630C7F1CDBD140F /* AppServices.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppServices.swift; sourceTree = "<group>"; };
+		3DA7F6B55768E5D66189D41B /* OverlayContainerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverlayContainerView.swift; sourceTree = "<group>"; };
+		40FEC3951BEEE304498C03A2 /* ScreenshotCapture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenshotCapture.swift; sourceTree = "<group>"; };
+		4491C92AE437B7D6F6DA4C57 /* AppPermissions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppPermissions.swift; sourceTree = "<group>"; };
+		49385E0BF8DEB55E273AC579 /* ScreenCopilotApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenCopilotApp.swift; sourceTree = "<group>"; };
+		5BCE6B8686213A1A9B5E410A /* FocusableWebView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FocusableWebView.swift; sourceTree = "<group>"; };
+		7AEDFFA550A23C98CFD7A480 /* WindowServerPrivacy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WindowServerPrivacy.swift; sourceTree = "<group>"; };
+		A0AD099CB093C43DB9A27756 /* CaptureProtectedPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureProtectedPanel.swift; sourceTree = "<group>"; };
+		A2790A6E15675AB56D1034B2 /* HotkeyService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HotkeyService.swift; sourceTree = "<group>"; };
+		B5B14C80B4CBC904902EE0AC /* RuntimeProcess.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RuntimeProcess.swift; sourceTree = "<group>"; };
+		B9B4F16A42B5109AC3343C81 /* ScreenCopilot.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ScreenCopilot.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		CA84EFED830A6013073EE16A /* WatcherCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatcherCoordinator.swift; sourceTree = "<group>"; };
+		DF4864380F3EA589EBDF2B97 /* RuntimeClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RuntimeClient.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		0DFA0717D1BD8355093A51C8 = {
+			isa = PBXGroup;
+			children = (
+				E305D99A899B62C7C8EECEBD /* ScreenCopilot */,
+				CB3E919794F6746FE17914BD /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		51082E136A2422E5FB69D3D6 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				A2790A6E15675AB56D1034B2 /* HotkeyService.swift */,
+				DF4864380F3EA589EBDF2B97 /* RuntimeClient.swift */,
+				B5B14C80B4CBC904902EE0AC /* RuntimeProcess.swift */,
+				CA84EFED830A6013073EE16A /* WatcherCoordinator.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		9672F7AA8FDB885AB03C5ED1 /* Overlay */ = {
+			isa = PBXGroup;
+			children = (
+				A0AD099CB093C43DB9A27756 /* CaptureProtectedPanel.swift */,
+				3DA7F6B55768E5D66189D41B /* OverlayContainerView.swift */,
+				13F6EC08EDEF85FA33FBD426 /* OverlayController.swift */,
+				7AEDFFA550A23C98CFD7A480 /* WindowServerPrivacy.swift */,
+			);
+			path = Overlay;
+			sourceTree = "<group>";
+		};
+		9DC360EB7EA28C300C3E8563 /* Web */ = {
+			isa = PBXGroup;
+			children = (
+				5BCE6B8686213A1A9B5E410A /* FocusableWebView.swift */,
+				38CDC1708F71050E0266DD92 /* WebPanelController.swift */,
+			);
+			path = Web;
+			sourceTree = "<group>";
+		};
+		C0977FD611EE74F8450E9B50 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				071B5DD297111A446E57A52A /* AppConfig.swift */,
+				0F916AD06B307A2AE5A826F2 /* AppController.swift */,
+				4491C92AE437B7D6F6DA4C57 /* AppPermissions.swift */,
+				399D610F1630C7F1CDBD140F /* AppServices.swift */,
+				49385E0BF8DEB55E273AC579 /* ScreenCopilotApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		CB3E919794F6746FE17914BD /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				B9B4F16A42B5109AC3343C81 /* ScreenCopilot.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		E305D99A899B62C7C8EECEBD /* ScreenCopilot */ = {
+			isa = PBXGroup;
+			children = (
+				C0977FD611EE74F8450E9B50 /* App */,
+				ED2512AB502FAA2434FCE61E /* Capture */,
+				9672F7AA8FDB885AB03C5ED1 /* Overlay */,
+				51082E136A2422E5FB69D3D6 /* Services */,
+				9DC360EB7EA28C300C3E8563 /* Web */,
+			);
+			name = ScreenCopilot;
+			path = Sources/ScreenCopilot;
+			sourceTree = "<group>";
+		};
+		ED2512AB502FAA2434FCE61E /* Capture */ = {
+			isa = PBXGroup;
+			children = (
+				2CFF2B27D6B0EAD73E7C1D40 /* CaptureService.swift */,
+				40FEC3951BEEE304498C03A2 /* ScreenshotCapture.swift */,
+			);
+			path = Capture;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		254A431CEA97314165BF597D /* ScreenCopilot */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 2264BB1B8544701A3862578C /* Build configuration list for PBXNativeTarget "ScreenCopilot" */;
+			buildPhases = (
+				1D3EB151F4D47C3BDE46CD5F /* Sources */,
+				B6A3D3215169C74C2A3B9906 /* Bundle App Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ScreenCopilot;
+			packageProductDependencies = (
+			);
+			productName = ScreenCopilot;
+			productReference = B9B4F16A42B5109AC3343C81 /* ScreenCopilot.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		305164C4B7B30740C1E90038 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+				};
+			};
+			buildConfigurationList = DF2640B8F04C1BDBFC8A6499 /* Build configuration list for PBXProject "ScreenCopilot" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 0DFA0717D1BD8355093A51C8;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = CB3E919794F6746FE17914BD /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				254A431CEA97314165BF597D /* ScreenCopilot */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		B6A3D3215169C74C2A3B9906 /* Bundle App Resources */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Bundle App Resources";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "APP_RES=\"${TARGET_BUILD_DIR}/${FULL_PRODUCT_NAME}/Contents/Resources\"\nmkdir -p \"$APP_RES/WebUI\" \"$APP_RES/server\"\ncp -R \"${SRCROOT}/Resources/WebUI/\"* \"$APP_RES/WebUI/\" 2>/dev/null || true\ncp -R \"${SRCROOT}/server/\"* \"$APP_RES/server/\" 2>/dev/null || true\nif command -v npm >/dev/null 2>&1; then\n  (cd \"$APP_RES/server\" && npm install --omit=dev --silent) || true\nfi\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		1D3EB151F4D47C3BDE46CD5F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				709DB179909BCD91B9D20CA3 /* AppConfig.swift in Sources */,
+				06B0D1087F5CB07D269D2D87 /* AppController.swift in Sources */,
+				668028897DF83428D05A8FAD /* AppPermissions.swift in Sources */,
+				C51EC198892EB54FC313E816 /* AppServices.swift in Sources */,
+				D61B1EB2C4A9B1D3054EFE9C /* CaptureProtectedPanel.swift in Sources */,
+				5F0878B71FE1500D5B287F03 /* CaptureService.swift in Sources */,
+				091E47F225A253A8F7E0AF7A /* FocusableWebView.swift in Sources */,
+				A872974A286F796863511F76 /* HotkeyService.swift in Sources */,
+				367759EF77173EC0B93AA3EB /* OverlayContainerView.swift in Sources */,
+				9DF09A0F0ADC866558C24D9E /* OverlayController.swift in Sources */,
+				588E3CB1EB45CD59227401BF /* RuntimeClient.swift in Sources */,
+				6AF5E15FEE0F99667CA15CBF /* RuntimeProcess.swift in Sources */,
+				4470C2D419932CB03C8CA3EC /* ScreenCopilotApp.swift in Sources */,
+				F478EC2A7DBC93609D2C6062 /* ScreenshotCapture.swift in Sources */,
+				7330AB1B32DA45670A01CDE0 /* WatcherCoordinator.swift in Sources */,
+				F0DF5951BAA1136E0BCC7978 /* WebPanelController.swift in Sources */,
+				4E067C16CF1685B09225B154 /* WindowServerPrivacy.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		071AB8740B70DAC4CC9C6B2D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_ENTITLEMENTS = ScreenCopilot.entitlements;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.9;
+			};
+			name = Debug;
+		};
+		41576418DDA532B02F210C0C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_LSUIElement = YES;
+				INFOPLIST_KEY_NSAppleEventsUsageDescription = "Page Notes uses global hotkeys to toggle the overlay.";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				INFOPLIST_KEY_NSScreenCaptureUsageDescription = "Page Notes captures your monitor to send coding interview context to Cursor.";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				OTHER_LDFLAGS = "$(inherited) -framework ScreenCaptureKit";
+				PRODUCT_BUNDLE_IDENTIFIER = com.interviewcopilot.ScreenCopilot;
+				PRODUCT_NAME = "Page Notes";
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		78A8CA7CD70DAB12D93E3AC2 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_LSUIElement = YES;
+				INFOPLIST_KEY_NSAppleEventsUsageDescription = "Page Notes uses global hotkeys to toggle the overlay.";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				INFOPLIST_KEY_NSScreenCaptureUsageDescription = "Page Notes captures your monitor to send coding interview context to Cursor.";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				OTHER_LDFLAGS = "$(inherited) -framework ScreenCaptureKit";
+				PRODUCT_BUNDLE_IDENTIFIER = com.interviewcopilot.ScreenCopilot;
+				PRODUCT_NAME = "Page Notes";
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		FD1B1C4F28EE42C8C5855AF0 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_ENTITLEMENTS = ScreenCopilot.entitlements;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.9;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		2264BB1B8544701A3862578C /* Build configuration list for PBXNativeTarget "ScreenCopilot" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				78A8CA7CD70DAB12D93E3AC2 /* Debug */,
+				41576418DDA532B02F210C0C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		DF2640B8F04C1BDBFC8A6499 /* Build configuration list for PBXProject "ScreenCopilot" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				071AB8740B70DAC4CC9C6B2D /* Debug */,
+				FD1B1C4F28EE42C8C5855AF0 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 305164C4B7B30740C1E90038 /* Project object */;
+}
